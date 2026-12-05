@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violet Relay Resume Lab v0.4.1 — Developer Release &amp; Integration Notes</title>
+<style>
+  :root { --bg: #111019; --card: #1a1827; --border: #2e2a45; --text: #eeeafc; --muted: #a59ec4; --accent: #a78bfa; --ok: #6ee7b7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 64px; }
+  h1 { margin: 0 0 8px; font-size: 30px; }
+  h2 { margin: 30px 0 12px; font-size: 19px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--ok); font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); margin: 12px 0; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
+  th { color: var(--accent); }
+  code { background: #26223a; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pills">
+    <span class="pill">v0.4.1 Verified Snapshot</span>
+    <span class="pill">83 / 83 SHA256 Matched</span>
+    <span class="pill">Zero External Dependencies</span>
+    <span class="pill">Private by Default</span>
+  </div>
+  <h1>Violet Relay Resume Lab</h1>
+  <p style="color:var(--muted)">Evidence driven resume workshop for Purple Industries and Violet Relay, prepared with Expedient Employment and local Crew hygiene integration contracts.</p>
+
+  <h2>Verification Summary</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Result</th><th>Scope</th></tr></thead>
+    <tbody>
+      <tr><td><code>MANIFEST.sha256</code> integrity</td><td>83 / 83 matched (0 mismatches, 0 missing)</td><td>Every file in the supplied v0.4.1 review archive</td></tr>
+      <tr><td>PII &amp; credential scan</td><td>0 findings</td><td>All 84 archive files inspected for personal names, emails, paths, keys, and SSNs</td></tr>
+      <tr><td>Local humanizer boundary</td><td>Enabled (local rule based only)</td><td><code>public/humanizer.mjs</code>; external proprietary Turnitout SaaS remains strictly disabled</td></tr>
+      <tr><td>Local hygiene adapters</td><td>Typed contracts added</td><td>Opt in local Clean Laundry image/text hygiene + local TurnItOut SHA256 release gate + Expedient Employment stdin/stdout bridge</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Integration Map</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Expedient Employment bridge:</strong> <code>integration/expedient-bridge.mjs</code> wraps <code>integration/core-cli.mjs</code> with <code>describe</code>, <code>propose</code>, <code>map</code>, <code>generate</code>, <code>evaluate</code>, and <code>humanize-preview</code>.</li>
+      <li><strong>Clean Laundry contract:</strong> local Crew CLI post generation cleanup for visual assets (EXIF/C2PA/metadata removal) and conservative Unicode hygiene without overwriting originals.</li>
+      <li><strong>TurnItOut contract:</strong> local Crew hash verified release receipt check prior to outbound asset transfer. Zero remote API calls.</li>
+    </ul>
+  </div>
+
+  <h2>Scope Boundaries Preserved</h2>
+  <p>No dependencies were installed locally, no Cloudflare Workers or DNS records were modified, no external models were called, and no software license was assigned without owner sign off.</p>
+</div>
+</body>
+</html>
