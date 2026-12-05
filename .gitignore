@@ -21,3 +21,5 @@ exports/
 private-*
 .env
 .DS_Store
+rust/rl_fast/target/
+

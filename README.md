@@ -1,13 +1,28 @@
 # Violet Relay Resume Lab | v0.4.1
 
-Evidence driven resume workshop for Purple Industries and Violet Relay. **Source delivery for Freechain upload only. No installation, deployment, account changes, or model invocation is authorized by this package.** Start with `FREECHAIN.md`.
+Evidence driven resume workshop for Purple Industries and Violet Relay. MIT licensed, zero external runtime dependencies, local-first, and integrated with Expedient Employment.
+
+## Complete generation workflow
+
+![Violet Relay Resume Lab complete generation workflow](docs/assets/workflow-loop-diagram.svg)
+
+* High-resolution metadata-free PNG edition: [docs/assets/workflow-loop-diagram.png](docs/assets/workflow-loop-diagram.png)
+* Detailed HTML release notes: [docs/RELEASE-NOTES.html](docs/RELEASE-NOTES.html)
+* Integration guide (Expedient Employment, local Clean Laundry, local TurnItOut): [docs/INTEGRATION-NOTES.md](docs/INTEGRATION-NOTES.md)
 
 ## Implemented
 - Static browser app with violet interface, responsive cards, subtle animated arc and reduced-motion handling.
 - Local TXT/CSV/JSON/Markdown file intake, manually typed notes, user-provided LinkedIn export text, guided interview with optional on-device speech recognition and local speech synthesis. No automatic scraping, server uploads, recording persistence or cloud fallback.
 - Candidate statement extraction (line splitting, not intelligent parsing), explicit disclosure/source approval, evidence JSON and exact requirement mapping. Approved evidence remains user-attested, not independently verified.
 - Deterministic evidence selection and plain text draft, human-edited draft, ATS-style weighted report and separate mandatory gates, final export review lock, local TXT/JSON/DOCX export. Purple DOCX is a simple tinted heading variant, not the full branded template. Draft DOCX is explicitly unapproved and intended for independent extraction/render review.
-- Bounded stdin/stdout Command Core adapter for propose/map/generate/evaluate. No network, subprocess execution, credentials, automatic submission or integration installed.
+- Bounded stdin/stdout Command Core & Expedient Employment adapters (`integration/core-cli.mjs`, `integration/expedient-bridge.mjs`) for `describe`, `propose`, `map`, `generate`, `evaluate`, and `humanize-preview`. No network, subprocess execution, credentials, or automatic submission.
+- **Rust-Anything acceleration (`rust/rl_fast/`):** zero-`unsafe` (`#![forbid(unsafe_code)]`), zero-dependency Rust crate accelerating lexical normalization, phrase matching, and protected-term checks with 100% JS parity verification (`node scripts/rust-anything-verify.mjs`) and transparent pure-JS fallback.
+- **CLI-Anything agent harness (`cli_anything/resume_lab/cli.mjs`):** machine-readable `describe`, compact `--json` output, and interactive REPL (`node cli_anything/resume_lab/cli.mjs`).
+- **Security & PII gate (`scripts/security-pii-audit.mjs`):** automated pre-publish scan confirming zero personal data, credentials, or local user paths.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
 
 ## Start (for authorized developer, NOT Freechain upload task)
 Requires Node.js 22+. `npm test`; `npm start` serves only on loopback port 8787. Open http://127.0.0.1:8787. Use fictional data first. Browser test: `python scripts/browser-test.py` requires installed Playwright and Chromium; never override an administrator denial. See `VERIFICATION.md` for actual results.

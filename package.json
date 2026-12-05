@@ -1,11 +1,17 @@
 {
   "name": "purple-resume-lab",
   "version": "0.4.1",
-  "private": true,
+  "license": "MIT",
+  "private": false,
   "type": "module",
+  "bin": {
+    "cli-anything-resume-lab": "./cli_anything/resume_lab/cli.mjs"
+  },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "start": "node scripts/serve.mjs"
+    "start": "node scripts/serve.mjs",
+    "audit:pii": "node scripts/security-pii-audit.mjs",
+    "rust:verify": "node scripts/rust-anything-verify.mjs"
   },
   "engines": {
     "node": ">=22"
