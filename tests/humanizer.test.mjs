@@ -1,0 +1,24 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {suggestEdits,applyApprovedEdits} from '../public/humanizer.mjs';import {dispatch} from '../integration/core-cli.mjs';
+const input='Built an AWS Lambda tool in order to process 12 events.\r\nReviewed logs on a daily basis.';
+test('suggestions do not mutate source',()=>{let r=suggestEdits(input);assert.equal(r.suggestions.length,2);assert.equal(r.textUnchanged,true);});
+test('exact approved edits preserve figures and CRLF',()=>{const ids=suggestEdits(input).suggestions.map(x=>x.id);const r=applyApprovedEdits(input,ids);assert.equal(r.text,'Built an AWS Lambda tool to process 12 events.\r\nReviewed logs daily.');assert.equal(r.requiresFreshAssessment,true);});
+test('partial approval',()=>assert.equal(applyApprovedEdits(input,[suggestEdits(input).suggestions[0].id]).applied,1));
+test('empty approval rejected',()=>assert.throws(()=>applyApprovedEdits(input,[])));
+test('arbitrary edit rejected',()=>assert.throws(()=>applyApprovedEdits(input,['arbitrary'])));
+test('protected phrase preserved',()=>assert.equal(suggestEdits(input,{protectedTerms:['in order to']}).suggestions.length,1));
+test('disclosure line untouched',()=>assert.equal(suggestEdits('AI assisted drafting disclosed in order to comply.').suggestions.length,0));
+test('license line untouched',()=>assert.equal(suggestEdits('License granted in order to distribute.').suggestions.length,0));
+test('links untouched',()=>assert.equal(suggestEdits('See https://example.invalid in order to apply.').suggestions.length,0));
+test('quoted text untouched',()=>assert.equal(suggestEdits('Wrote "in order to" in notes.').suggestions.length,0));
+test('Chinese English mixed line unchanged',()=>assert.equal(suggestEdits('中文 in order to test').suggestions.length,0));
+test('non-English locale unchanged',()=>assert.equal(suggestEdits(input,{locale:'zh-HK'}).status,'native-review-required'));
+test('Thai zero width preserved',()=>assert.equal(suggestEdits('ภาษาไทย\u200b in order to test',{locale:'th'}).suggestions.length,0));
+test('bad input rejected',()=>assert.throws(()=>suggestEdits({})));
+test('large input rejected',()=>assert.throws(()=>suggestEdits('x'.repeat(200001))));
+test('bounded suggestions',()=>assert.equal(suggestEdits('in order to test\n'.repeat(150)).suggestions.length,100));
+test('CLI suggestions only',()=>assert.equal(dispatch({version:1,requestId:'test',operation:'humanize-preview',payload:{text:input,options:{locale:'en'}}}).result.suggestions.length,2));
+test('CLI arbitrary apply denied',()=>assert.throws(()=>dispatch({version:1,requestId:'test',operation:'humanize-apply',payload:{text:input}})));
+
+test('protected term crossing edit boundary preserved',()=>assert.equal(suggestEdits('Built in order to run',{protectedTerms:['Built in order']}).suggestions.length,0));
+test('protected term creation blocked',()=>assert.equal(suggestEdits('Built in order to run',{protectedTerms:['Built to run']}).suggestions.length,0));
+test('combined edits that create protected term rejected',()=>{const x='in the event that with the exception of';const options={protectedTerms:['if except for']};assert.equal(suggestEdits(x,options).suggestions.length,2);assert.throws(()=>applyApprovedEdits(x,suggestEdits(x,options).suggestions.map(e=>e.id),options));});

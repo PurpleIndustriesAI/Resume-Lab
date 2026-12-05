@@ -1,0 +1,34 @@
+# Violet Relay Resume Lab | v0.4.1
+
+Evidence driven resume workshop for Purple Industries and Violet Relay. **Source delivery for Freechain upload only. No installation, deployment, account changes, or model invocation is authorized by this package.** Start with `FREECHAIN.md`.
+
+## Implemented
+- Static browser app with violet interface, responsive cards, subtle animated arc and reduced-motion handling.
+- Local TXT/CSV/JSON/Markdown file intake, manually typed notes, user-provided LinkedIn export text, guided interview with optional on-device speech recognition and local speech synthesis. No automatic scraping, server uploads, recording persistence or cloud fallback.
+- Candidate statement extraction (line splitting, not intelligent parsing), explicit disclosure/source approval, evidence JSON and exact requirement mapping. Approved evidence remains user-attested, not independently verified.
+- Deterministic evidence selection and plain text draft, human-edited draft, ATS-style weighted report and separate mandatory gates, final export review lock, local TXT/JSON/DOCX export. Purple DOCX is a simple tinted heading variant, not the full branded template. Draft DOCX is explicitly unapproved and intended for independent extraction/render review.
+- Bounded stdin/stdout Command Core adapter for propose/map/generate/evaluate. No network, subprocess execution, credentials, automatic submission or integration installed.
+
+## Start (for authorized developer, NOT Freechain upload task)
+Requires Node.js 22+. `npm test`; `npm start` serves only on loopback port 8787. Open http://127.0.0.1:8787. Use fictional data first. Browser test: `python scripts/browser-test.py` requires installed Playwright and Chromium; never override an administrator denial. See `VERIFICATION.md` for actual results.
+
+## Read in order
+1. `FREECHAIN.md` — upload-only release scope and git verification.
+2. `docs/PROJECT-PLAN.html` — architecture, release phases and UX.
+3. `docs/COMMAND-CORE.md` — typed adapter, policy, identity, acceptance criteria.
+4. `docs/VIOLET-RELAY.md` and `docs/DEPLOYMENT.md` — both hostnames and integration inventory.
+5. `docs/SECURITY.md` — privacy, threat model and deployment gates.
+6. `docs/GENERATION-AND-ATS.md`, `prompts/RESUME-AGENT.md`, `docs/RESEARCH.md` — resume methodology, training and independent judge.
+7. `docs/INTAKE-AND-VOICE.md`, `docs/DESIGN.md`, `docs/ROADMAP.md`, `docs/USER-GUIDE.md` — experience and planned features.
+
+## Status boundaries
+No live deployment or repository push has occurred. No access to live Violet Relay settings was established. No real provider account, LinkedIn profile API, document upload parser for PDF/DOCX, full duplex voice, model gateway, customer login, payment, job submission, cloud storage or commercial ATS is integrated. Implementation plans define the gates to add them. Never put real candidate data into this repository. A score is not a hiring prediction. See verification notes before any deployment.
+
+## 0.3.0 review additions
+Browse `/design-catalog.html` for 30 synthetic design previews. Read `docs/INTERNATIONAL-AND-DESIGN.md` and `docs/ITERATIVE-APPLICATION.md` for multilingual market policies, cover letter tailoring, role seniority and bounded revision workflow. Locale and iteration helpers are tested; only continuous script lexical matching and the catalog link are integrated into the existing browser app. Full locale-aware generation, 30 DOCX/PDF designs, native language validation, automatic multiagent interview and continuous improvement service are not implemented. Existing prototype export formats remain unchanged. Source-only Git upload via FREECHAIN.md; no live deployment. Personal review drafts are separate and must not be committed.
+
+## 0.4 design and editorial review
+60 selectable design families, paired light/dark HTML exports, script-specific font fallbacks, 28 motif tokens, original role sample library under `examples/role-samples/`. Local editorial audit checks placeholders, template labels, repetitive language and controls without rewriting or removing provenance. Reviewed export requires internal score >=90 and all existing gates; draft remains available. See `docs/UPSTREAM-REVIEW.md`, `docs/ROLE-DESIGN-POLICIES.md`. No third-party code integrated; no external calls.
+
+## Local humanizer
+Optional English wording suggestions with per-edit approval. Native-language review is required for other locales. See [security and integration gates](docs/HUMANIZER.md). No external humanizer is installed or enabled.

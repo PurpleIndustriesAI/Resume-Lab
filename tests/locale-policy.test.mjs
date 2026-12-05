@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {resolveLocale,exactSignal,validateRelease,availableMarkets} from '../public/locale-policy.mjs';
+for(const [market,lang] of [['CN','zh-CN'],['JP','ja-JP'],['HK','zh-HK'],['KR','ko-KR'],['FR','fr-FR'],['DE','de-DE'],['VN','vi-VN'],['TH','th-TH'],['US','en-US']])test(market+' locale',()=>{const x=resolveLocale(market,lang);assert.ok(x.profile);assert.equal(x.languageReviewRequired,false);assert.equal(x.privacy.ethnicity,'exclude');});
+test('country and language are independent',()=>assert.equal(resolveLocale('CN','fr-FR').languageReviewRequired,true));
+test('arbitrary language and unknown market require research',()=>{const x=resolveLocale('MA','ar-MA');assert.equal(x.direction,'rtl');assert.equal(x.marketResearchRequired,true);assert.equal(x.languageReviewRequired,true);});
+test('Traditional Chinese not on GH published list',()=>assert.equal(resolveLocale('HK','zh-HK').greenhouseFullParsingListed,false));
+test('Thai not on GH published list',()=>assert.equal(resolveLocale('TH','th-TH').greenhouseFullParsingListed,false));
+test('Simplified Chinese on GH published list',()=>assert.equal(resolveLocale('CN','zh-CN').greenhouseFullParsingListed,true));
+test('CJK literal signal',()=>assert.equal(exactSignal('负责智能体编排和工具调用','智能体编排','zh-CN'),true));
+test('Thai literal signal',()=>assert.equal(exactSignal('พัฒนาระบบอัตโนมัติ','ระบบอัตโนมัติ','th'),true));
+test('Vietnamese accents preserved',()=>{assert.equal(exactSignal('Kỹ năng kỹ thuật','kỹ thuật','vi'),true);assert.equal(exactSignal('ky thuat','kỹ thuật','vi'),false);});
+test('German Unicode',()=>assert.equal(exactSignal('Kenntnisse in Automatisierung','Automatisierung','de'),true));
+test('No substring false positives for Latin words',()=>assert.equal(exactSignal('JavaScript','Java','en'),false));
+test('Reject invalid locale',()=>assert.throws(()=>resolveLocale('CN','not_a_locale')));
+test('Release denied without approval',()=>assert.equal(validateRelease({}).ready,false));
+test('Release allowed only after reviews',()=>assert.equal(validateRelease(Object.fromEntries(['marketSourceReviewed','languageReviewed','factParityReviewed','extractionReviewed','confidentialityReviewed','humanApproved'].map(x=>[x,true]))).ready,true));
