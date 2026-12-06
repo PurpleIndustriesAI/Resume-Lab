@@ -15,7 +15,18 @@ try:
         page=ctx.new_page(); errors=[];requests=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.on('request',lambda r: requests.append(r.url))
-        page.goto('http://127.0.0.1:8787/');page.fill('#sourceText','Created sample documentation.');page.click('#propose');assert '1 unverified' in page.locator('#intakeStatus').inner_text();page.click('#approveClaim');assert 'Explicit source' in page.locator('#intakeStatus').inner_text();page.fill('#claimSource','Synthetic source');page.fill('#claimTerms','documentation');page.check('#claimConsent');page.click('#approveClaim');assert 'supported' in page.locator('#profile').input_value();page.click('#sample');page.click('#generate');page.click('#evaluate')
+        page.goto('http://127.0.0.1:8787/')
+        page.locator('.workspace-nav').wait_for()
+        assert page.locator('.workspace-nav a').count()==7
+        page.click('.workspace-theme')
+        assert page.locator('html').get_attribute('data-workspace-theme')=='light'
+        assert page.locator('.workspace-theme').get_attribute('aria-pressed')=='true'
+        page.click('.workspace-theme')
+        assert page.locator('html').get_attribute('data-workspace-theme')=='dark'
+        page.fill('#resume','<script>inert text</script>')
+        assert page.locator('.workspace-paper').inner_text()=='<script>inert text</script>'
+        assert page.locator('.workspace-paper script').count()==0
+        page.fill('#sourceText','Created sample documentation.');page.click('#propose');assert '1 unverified' in page.locator('#intakeStatus').inner_text();page.click('#approveClaim');assert 'Explicit source' in page.locator('#intakeStatus').inner_text();page.fill('#claimSource','Synthetic source');page.fill('#claimTerms','documentation');page.check('#claimConsent');page.click('#approveClaim');assert 'supported' in page.locator('#profile').input_value();page.click('#sample');page.click('#generate');page.click('#evaluate')
         assert 'Incomplete score' in page.locator('#score').inner_text();assert page.locator('#exportResume').is_disabled()
         job=json.loads(page.locator('#job').input_value());job['gates']=[{'name':'Sample eligibility','status':'pass','reason':'Fictional review'}];page.fill('#job',json.dumps(job));page.click('#generate')
         for field,value in [('relevance','20'),('achievements','18'),('credentials','10')]:page.fill('#'+field,value)
@@ -38,7 +49,7 @@ try:
         page.fill('#resume',page.locator('#resume').input_value()+' RESTRICTED-DEMO');assert not page.locator('#confidentialityReviewed').is_checked();assert page.locator('#exportResume').is_disabled();page.click('#evaluate');assert 'Restricted terms found' in page.locator('#report').inner_text()
         assert page.evaluate('localStorage.length')==0;assert page.evaluate('sessionStorage.length')==0
         page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        page.click('#clear');assert page.locator('#job').input_value()=='';assert page.locator('#resume').input_value()=='';assert not errors,errors
+        page.click('#clear');assert 'Generate or enter' in page.locator('.workspace-paper').inner_text();assert page.locator('#sourceText').input_value()=='';assert page.locator('#job').input_value()=='';assert page.locator('#resume').input_value()=='';assert not errors,errors
         assert all(r.startswith('http://127.0.0.1:8787/') for r in requests),requests
         browser.close()
     print('PASS: headers, generation, incomplete score, reviewed export, invalidation, denylist, private report, storage, mobile layout, clear session, no external requests and no page errors.')

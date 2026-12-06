@@ -51,3 +51,8 @@ Optional English wording suggestions with per-edit approval. Native-language rev
 ## Engineering standards
 
 See [Engineering standards](AGENTS.md) for naming, direct verification, security and publication requirements.
+
+
+## Standalone workspace and offline file processing (review branch)
+
+The workspace adds light and dark interface modes, workflow navigation, an inline plain text draft preview and the standalone module routing fix. The optional local companion accepts PDF, DOCX, HTML, TXT, CSV, JSON and Markdown for text extraction; PNG and JPEG for normalized image review; and reviewed PDF for PNG/JPG page exports. It is not a browser upload endpoint and does not perform OCR. See [standalone and file upgrade guide](docs/STANDALONE-FILE-UPGRADE.md). Browser E2E, full repository verification and production parser isolation remain release gates.

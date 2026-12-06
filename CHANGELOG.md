@@ -24,3 +24,12 @@
 - Added nine synthetic role resumes in paired editions and offline gallery.
 - Added independent local editorial audit and enforced 90 point export threshold.
 - Added upstream evaluation plan, role design policies, and continuous improvement gates. No third-party packages executed or live deployment.
+
+
+## Unreleased: standalone workspace and file companion
+
+- Restore the humanizer route in the local server allowlist.
+- Add responsive workspace navigation, light/dark interface controls and live text preview.
+- Prevent stale asynchronous file reads from restoring cleared evidence.
+- Add optional offline PDF, DOCX, HTML and image processing with synthetic tests and documented security boundaries.
+- Extend the browser smoke test for workspace interaction. Full browser verification is pending.
