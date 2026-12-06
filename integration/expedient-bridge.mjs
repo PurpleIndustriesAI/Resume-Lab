@@ -33,10 +33,11 @@ export const HYGIENE_CONTRACTS = Object.freeze({
 });
 
 export function dispatchExpedient(req) {
-  if (req && req.version === 1 && req.operation === 'describe') {
+  if (!req || Array.isArray(req) || req.version !== 1 || typeof req.requestId !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(req.requestId) || Buffer.byteLength(JSON.stringify(req),'utf8') > 1000000 || (req.payload !== undefined && (!req.payload || typeof req.payload !== 'object' || Array.isArray(req.payload)))) throw Error('Invalid envelope');
+  if (req.operation === 'describe') {
     return {
       version: 1,
-      requestId: typeof req.requestId === 'string' ? req.requestId : 'describe',
+      requestId: req.requestId,
       status: 'OK',
       result: {
         name: 'violet-relay-resume-lab',
